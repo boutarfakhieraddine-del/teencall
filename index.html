@@ -8,13 +8,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <script>
 window.__TC_OK=0;
 window.addEventListener("error",function(e){var b=document.getElementById("banner");if(b){document.getElementById("bannerMsg").textContent="خطأ تقني: "+(e.message||"غير معروف");b.hidden=false;}});
-setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner");if(b){document.getElementById("bannerMsg").textContent="ملفات التطبيق لم تكتمل — تأكد من وجود style.css و app.js و call.js في المستودع.";b.hidden=false;}var v=document.getElementById("verBadge");if(v){v.textContent="الإصدار 4 · السكربت لا يعمل ✖";v.className="hint err";}}},5000);
+window.addEventListener("DOMContentLoaded",function(){
+  try{if(typeof applyPrefs==="function"){applyPrefs();renderContacts();renderRecents();setConn("off");}}catch(e){}
+  var v=document.getElementById("verBadge");
+  if(v){if(window.__TC_OK){v.textContent="الإصدار 5 · الربط كامل ✔";v.className="hint ok";}else{v.textContent="الإصدار 5 · call.js لم يكتمل ✖";v.className="hint err";}}
+});
+setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner");if(b){document.getElementById("bannerMsg").textContent="ملفات التطبيق لم تكتمل — تأكد من وجود style.css و app.js و call.js في المستودع.";b.hidden=false;}}},5000);
 </script>
 <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="gridlines" aria-hidden="true"></div>
@@ -26,7 +31,7 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
   </div>
   <div class="hspace"></div>
   <div class="pill off" id="connPill"><span class="dot"></span><span id="connText">غير متصل</span></div>
-  <button class="iconbtn" id="soundBtn" aria-pressed="true" title="كتم/تشغيل الأصوات">
+  <button class="iconbtn" id="soundBtn" aria-pressed="true" title="كتم/تشغيل الأصوات" onclick="audio();prefs.sound=!prefs.sound;applyPrefs();if(prefs.sound)sfx.tap();toast(prefs.sound?'الأصوات مفعّلة.':'تم كتم كل الأصوات.','info');">
     <span id="icoVol"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M19 5a9 9 0 0 1 0 14"/></svg></span>
     <span id="icoVolOff" hidden><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5 6 9H2v6h4l5 4V5zM23 9l-6 6M17 9l6 6"/></svg></span>
   </button>
@@ -42,13 +47,13 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
         <span class="chip c3">⚡ يعمل من المتصفح فوراً</span>
       </div>
       <div class="row" style="margin-top:16px">
-        <input class="field" id="nameInput" maxlength="20" placeholder="اسمك بالإنجليزية، مثل: ali-26" autocomplete="off">
-        <button class="btn" id="joinBtn" style="width:auto;flex:0 0 auto;padding-inline:26px">دخول 🚀</button>
+        <input class="field" id="nameInput" maxlength="20" placeholder="اسمك بالإنجليزية، مثل: ali-26" autocomplete="off" onkeydown="if(event.key==='Enter')join();" oninput="setLog('جاهز. اكتب اسمك واضغط دخول — أو افحص الكاميرا والمايك أولاً بدون اتصال.','');">
+        <button class="btn" id="joinBtn" style="width:auto;flex:0 0 auto;padding-inline:26px" onclick="join()">دخول 🚀</button>
       </div>
       <p class="hint" id="joinLog">جاهز. اكتب اسمك واضغط دخول — أو افحص الكاميرا والمايك أولاً بدون اتصال.</p>
-      <p class="hint" id="verBadge">الإصدار 4 · بانتظار السكربت…</p>
-      <div class="row" style="margin-top:12px"><button class="btn lime" id="lobbyCheckBtn">🪞 فحص الجهاز الآن (بدون اتصال)</button></div>
-      <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="lobbyCopyBtn">🔗 نسخ رابط الدعوة</button></div>
+      <p class="hint" id="verBadge">الإصدار 5 · بانتظار الربط…</p>
+      <div class="row" style="margin-top:12px"><button class="btn lime" id="lobbyCheckBtn" onclick="deviceCheck()">🪞 فحص الجهاز الآن (بدون اتصال)</button></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost sm" id="lobbyCopyBtn" onclick="var u=location.href.split('#')[0].split('?')[0];navigator.clipboard.writeText(u).then(function(){toast('نُسخ رابط التطبيق.','ok');},function(){toast(u,'info');});">🔗 نسخ رابط الدعوة</button></div>
       <div class="steps">
         <div class="step"><span class="n">1</span><span><b>افحص جهازك</b> — يرى التطبيق كاميرتك ومايكك ويتأكد أنهما يعملان قبل أي مكالمة.</span></div>
         <div class="step"><span class="n">2</span><span><b>ادخل باسمك</b> — يتصل التطبيق بخادم الإشارات المجاني ويجهز معرفك.</span></div>
@@ -67,16 +72,16 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
         <div class="idbox" id="whoId" style="margin-top:14px">—</div>
         <p class="hint" id="diag">—</p>
         <div class="row" style="margin-top:12px">
-          <button class="btn ghost sm" id="copyBtn">📋 نسخ المعرف</button>
-          <button class="btn ghost sm" id="shareBtn">🔗 مشاركة الدعوة</button>
+          <button class="btn ghost sm" id="copyBtn" onclick="navigator.clipboard.writeText(myId).then(function(){toast('نُسخ المعرف.','ok');},function(){toast(myId,'info');});">📋 نسخ المعرف</button>
+          <button class="btn ghost sm" id="shareBtn" onclick="var u=location.href.split('#')[0].split('?')[0];var t='انضم إليّ في TeenCall: '+u+' — معرفي: '+myId;if(navigator.share){navigator.share({title:'TeenCall',text:t,url:u}).catch(function(){});}else{navigator.clipboard.writeText(t).then(function(){toast('نُسخت الدعوة.','ok');},function(){toast(t,'info');});}">🔗 مشاركة الدعوة</button>
         </div>
-        <button class="btn lime" id="checkBtn" style="margin-top:14px">🪞 فحص الجهاز (تجربة وحدك)</button>
+        <button class="btn lime" id="checkBtn" style="margin-top:14px" onclick="deviceCheck()">🪞 فحص الجهاز (تجربة وحدك)</button>
         <div class="prefs">
           <label class="pref">الجودة
-            <select id="qualitySel"><option value="qvga">خفيفة 240p</option><option value="vga" selected>متوازنة 480p</option><option value="hd">عالية 720p</option></select>
+            <select id="qualitySel" onchange="prefs.quality=this.value;applyPrefs();toast('الجودة الجديدة تُطبق على المكالمة القادمة.','info');"><option value="qvga">خفيفة 240p</option><option value="vga" selected>متوازنة 480p</option><option value="hd">عالية 720p</option></select>
           </label>
-          <span class="pref">مرآة الفيديو المحلي <button class="switch" id="mirrorTgl" role="switch" aria-checked="true"></button></span>
-          <span class="pref">تقليل الحركة <button class="switch" id="motionTgl" role="switch" aria-checked="false"></button></span>
+          <span class="pref">مرآة الفيديو المحلي <button class="switch" id="mirrorTgl" role="switch" aria-checked="true" onclick="prefs.mirror=!prefs.mirror;applyPrefs();"></button></span>
+          <span class="pref">تقليل الحركة <button class="switch" id="motionTgl" role="switch" aria-checked="false" onclick="prefs.motion=!prefs.motion;applyPrefs();"></button></span>
         </div>
       </div>
       <div class="card reveal" style="animation-delay:.12s">
@@ -84,11 +89,11 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
         <p class="sub">أضف معرف صديقك ثم اتصل به صوت أو فيديو. اضغط الاسم للتفاصيل.</p>
         <div class="row">
           <input class="field" id="cName" placeholder="معرف الصديق، مثل: sara-26" autocomplete="off">
-          <button class="btn sm" id="cAdd" style="flex:0 0 auto">＋ إضافة</button>
+          <button class="btn sm" id="cAdd" style="flex:0 0 auto" onclick="var n=slug($('cName').value);if(!n){toast('اكتب معرفاً صحيحاً (إنجليزي/أرقام).','warn');}else if(n===myName){toast('هذا معرفك أنت!','warn');}else if(contacts.some(function(c){return c.name===n;})){toast('الصديق موجود بالفعل.','warn');}else{contacts.unshift({name:n,at:Date.now()});store.set('tc_contacts',contacts);$('cName').value='';renderContacts();sfx.tap();toast('أُضيف '+n,'ok');}">＋ إضافة</button>
         </div>
         <div class="row" style="margin-top:10px">
-          <input class="field" id="cSearch" placeholder="🔍 بحث في الأصدقاء…" autocomplete="off">
-          <label class="pref" style="flex:0 0 auto">ترتيب<select id="cSort"><option value="new">الأحدث</option><option value="name">الاسم</option></select></label>
+          <input class="field" id="cSearch" placeholder="🔍 بحث في الأصدقاء…" autocomplete="off" oninput="renderContacts()">
+          <label class="pref" style="flex:0 0 auto">ترتيب<select id="cSort" onchange="renderContacts()"><option value="new">الأحدث</option><option value="name">الاسم</option></select></label>
         </div>
         <div class="list" id="cList" style="margin-top:12px"></div>
         <div class="empty" id="cEmpty">
@@ -99,8 +104,8 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
       <div class="card span2 reveal" style="animation-delay:.2s">
         <div class="row">
           <div style="flex:1"><h2>🕘 آخر المكالمات</h2><p class="sub" style="margin:0">سجل محلي على جهازك فقط — لا يُرفع لأي خادم.</p></div>
-          <label class="pref">عرض<select id="rFilter"><option value="all">الكل</option><option value="audio">صوت</option><option value="video">فيديو</option><option value="missed">غير مكتملة</option></select></label>
-          <button class="btn ghost sm" id="rClear">مسح السجل</button>
+          <label class="pref">عرض<select id="rFilter" onchange="renderRecents()"><option value="all">الكل</option><option value="audio">صوت</option><option value="video">فيديو</option><option value="missed">غير مكتملة</option></select></label>
+          <button class="btn ghost sm" id="rClear" onclick="var old=recents.slice();recents=[];store.set('tc_recents',recents);renderRecents();toast('مُسح السجل.','warn',{label:'تراجع',fn:function(){recents=old;store.set('tc_recents',recents);renderRecents();}});">مسح السجل</button>
         </div>
         <div class="list" id="rList" style="margin-top:12px;max-height:240px"></div>
         <div class="empty" id="rEmpty">
@@ -129,20 +134,20 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
     <div class="rounds"><div><button class="round no" id="outCancel" title="إلغاء"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button><div class="roundlbl">إلغاء</div></div></div>
   </div>
 </div>
-<div class="scrim" id="detailOverlay" hidden>
+<div class="scrim" id="detailOverlay" hidden onclick="if(event.target===this)this.hidden=true;">
   <div class="modal" style="text-align:right">
     <div class="row" style="margin-bottom:14px">
       <div class="avatar" id="dAvatar">؟</div>
       <div style="flex:1;min-width:0"><h3 id="dName" style="margin:0">—</h3><p style="margin:0" id="dTag">صديق</p></div>
-      <button class="iconbtn" id="dClose" title="إغلاق">✕</button>
+      <button class="iconbtn" id="dClose" title="إغلاق" onclick="$('detailOverlay').hidden=true;">✕</button>
     </div>
     <div class="drow"><span>المعرف الكامل</span><b id="dId">—</b></div>
     <div class="drow"><span>أُضيف</span><b id="dAdded">—</b></div>
     <div class="drow"><span>آخر مكالمة</span><b id="dLast">—</b></div>
     <div class="row" style="margin-top:16px">
-      <button class="btn sm" id="dAudio">🎙 صوت</button>
-      <button class="btn sm" id="dVideo" style="background:linear-gradient(135deg,var(--blue),var(--cyan))">🎥 فيديو</button>
-      <button class="btn red sm" id="dDelete">حذف</button>
+      <button class="btn sm" id="dAudio" onclick="$('detailOverlay').hidden=true;if(detailContact)startCall(detailContact.name,false);">🎙 صوت</button>
+      <button class="btn sm" id="dVideo" style="background:linear-gradient(135deg,var(--blue),var(--cyan))" onclick="$('detailOverlay').hidden=true;if(detailContact)startCall(detailContact.name,true);">🎥 فيديو</button>
+      <button class="btn red sm" id="dDelete" onclick="if(detailContact)removeContact(detailContact);">حذف</button>
     </div>
   </div>
 </div>
@@ -159,9 +164,9 @@ setTimeout(function(){if(!window.__TC_OK){var b=document.getElementById("banner"
   </div>
 </div>
 <div id="toasts"></div>
-<div id="banner" hidden><span id="bannerMsg">—</span><button class="btn sm" id="bannerRetry" style="width:auto;margin-inline-start:auto">إعادة المحاولة</button></div>
+<div id="banner" hidden><span id="bannerMsg">—</span><button class="btn sm" id="bannerRetry" style="width:auto;margin-inline-start:auto" onclick="this.parentNode.hidden=true;if(peer&&joined){try{peer.destroy();}catch(e){}initPeer(myName);}else{location.reload();}">إعادة المحاولة</button></div>
 <noscript><p style="text-align:center;padding:20px">هذا التطبيق يحتاج JavaScript ليعمل.</p></noscript>
-<script src="app.js" defer></script>
-<script src="call.js" defer></script>
+<script src="app.js?v=5" defer></script>
+<script src="call.js?v=5" defer></script>
 </body>
 </html>
