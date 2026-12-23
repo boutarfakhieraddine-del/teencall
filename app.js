@@ -130,12 +130,13 @@ $("shareBtn").onclick=async function(){var url=location.href.split("#")[0].split
   if(navigator.share){try{await navigator.share({title:"TeenCall",text:text,url:url});}catch(e){}}
   else{try{await navigator.clipboard.writeText(text);toast("نُسخت الدعوة كاملة.","ok");}catch(e){toast(text,"info");}}};
 $("lobbyCopyBtn").onclick=async function(){var url=location.href.split("#")[0].split("?")[0];try{await navigator.clipboard.writeText(url);toast("نُسخ رابط التطبيق — أرسله لصديقك ليفتحه من هاتفه.","ok");}catch(e){toast(url,"info");}};
-$("checkBtn").onclick=deviceCheck;$("lobbyCheckBtn").onclick=deviceCheck;
+$("checkBtn").onclick=function(){deviceCheck();};
+$("lobbyCheckBtn").onclick=function(){deviceCheck();};
 $("qualitySel").onchange=function(e){prefs.quality=e.target.value;applyPrefs();toast("الجودة الجديدة تُطبق على المكالمة القادمة.","info");};
 $("mirrorTgl").onclick=function(){prefs.mirror=!prefs.mirror;applyPrefs();};
 $("motionTgl").onclick=function(){prefs.motion=!prefs.motion;applyPrefs();};
 $("soundBtn").onclick=function(){audio();prefs.sound=!prefs.sound;applyPrefs();if(prefs.sound)sfx.tap();toast(prefs.sound?"الأصوات مفعّلة.":"تم كتم كل الأصوات.","info");};
-$("joinBtn").onclick=join;
+$("joinBtn").onclick=function(){join();};
 $("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")join();});
 $("nameInput").addEventListener("input",function(){setLog("جاهز. اكتب اسمك واضغط دخول — أو افحص الكاميرا والمايك أولاً بدون اتصال.","");});
 $("bannerRetry").onclick=function(){$("banner").hidden=true;if(peer&&joined){try{peer.destroy();}catch(_){}initPeer(myName);}else{location.reload();}};
