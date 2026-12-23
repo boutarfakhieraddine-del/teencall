@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#070b18">
+<title>TeenCall — تصحيح الرابط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b18;--surface:rgba(148,163,255,.06);--surface2:#111a36;--line:rgba(148,163,255,.18);--ink:#eef1ff;--muted:#98a2c8;--violet:#7c5cff;--magenta:#ff2e88;--cyan:#22d3ee;--lime:#a3e635;--amber:#ffb020;--red:#ff4d5e;--brand:linear-gradient(135deg,var(--violet) 0%,var(--magenta) 55%,var(--cyan) 120%)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;color:var(--ink);background:var(--bg);font-family:"Cairo",system-ui,sans-serif;overflow-x:hidden;display:grid;place-items:center;padding:24px 16px}
+::selection{background:var(--magenta);color:#fff}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:#0b1226}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--violet),var(--magenta));border-radius:8px;border:2px solid #0b1226}
+*{scrollbar-width:thin;scrollbar-color:var(--violet) #0b1226}
+.aurora{position:fixed;inset:-20%;z-index:-2;filter:blur(70px);opacity:.55;pointer-events:none}
+.aurora i{position:absolute;border-radius:50%;mix-blend-mode:screen;animation:drift 26s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:52vmax;height:52vmax;top:-12%;right:-10%;background:radial-gradient(circle at 30% 30%,#7c5cff,transparent 60%)}
+.aurora i:nth-child(2){width:44vmax;height:44vmax;bottom:-14%;left:-8%;background:radial-gradient(circle at 60% 60%,#ff2e88,transparent 60%);animation-delay:-9s}
+.aurora i:nth-child(3){width:36vmax;height:36vmax;top:32%;left:34%;background:radial-gradient(circle at 50% 50%,#0ea5b7,transparent 62%);animation-delay:-17s}
+@keyframes drift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(6vmax,-5vmax,0) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.06;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card{width:min(560px,100%);background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px 24px;backdrop-filter:blur(10px);box-shadow:0 30px 80px rgba(0,0,0,.5);opacity:0;transform:translateY(18px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.code404{font-size:clamp(64px,18vw,110px);font-weight:900;line-height:1;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:2px}
+h1{font-size:22px;font-weight:900;margin:10px 0 6px}
+p.lead{color:var(--muted);font-size:14px;line-height:1.9;margin:0 0 18px}
+.box{font-family:ui-monospace,monospace;direction:ltr;text-align:left;background:rgba(7,11,24,.65);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:var(--cyan);word-break:break-all;margin-bottom:8px}
+.box.bad{color:var(--red);border-color:rgba(255,77,94,.4)}
+.lbl{font-size:11.5px;font-weight:800;color:var(--muted);margin:10px 0 4px}
+.btn{border:none;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:800;color:#fff;background:var(--brand);box-shadow:0 10px 26px rgba(124,92,255,.35);transition:.18s;display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(255,46,136,.4)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn.sm{width:auto;padding:9px 14px;font-size:13px;border-radius:11px}
+.row{display:flex;gap:10px;align-items:center;margin-top:10px}
+.bar{height:8px;border-radius:99px;background:#2a3355;border:1px solid var(--line);overflow:hidden;margin-top:16px}
+.bar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));transition:width 1s linear}
+.meta{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:800;color:var(--muted);margin-top:8px}
+.meta b{color:var(--lime);font-family:ui-monospace,monospace;direction:ltr}
+.toast{position:fixed;top:16px;right:50%;transform:translateX(50%);z-index:50;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:13.5px;font-weight:700;box-shadow:0 16px 40px rgba(0,0,0,.5);animation:rise .35s cubic-bezier(.2,.7,.2,1)}
+footer{margin-top:18px;text-align:center;color:#5b6488;font-size:11.5px;line-height:1.9}
+@media (prefers-reduced-motion:reduce){.aurora i,.card{animation:none!important;opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<main class="card">
+  <div class="code404">404</div>
+  <h1>الرابط الذي فتحته غير موجود — ولا بأس إطلاقاً 🛟</h1>
+  <p class="lead">يحدث هذا عندما ينقص حرف أو شرطة من الرابط، أو يُستخدم رابط قديم. تطبيق TeenCall يعمل وسليم، وسنأخذك إليه الآن تلقائياً. يمكنك أيضاً فتحه فوراً أو نسخ رابطه الصحيح وإرساله لمن أرسل لك الرابط الخاطئ.</p>
+  <div class="lbl">الرابط الذي فتحته (الخاطئ)</div>
+  <div class="box bad" id="wrongPath">—</div>
+  <div class="lbl">الرابط الصحيح للتطبيق</div>
+  <div class="box" id="rightPath">https://boutarfakhieraddine-del.github.io/talkoi-/</div>
+  <a class="btn" id="openBtn" href="https://boutarfakhieraddine-del.github.io/talkoi-/">⚡ فتح TeenCall الآن</a>
+  <div class="row">
+    <button class="btn ghost sm" id="copyBtn">📋 نسخ الرابط الصحيح</button>
+    <button class="btn ghost sm" id="pauseBtn">⏸ إيقاف التحويل التلقائي</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="meta"><span>التحويل التلقائي خلال</span><b id="cnt">5</b></div>
+  <footer>TeenCall بيتا تعليمية — مكالمات صوت وفيديو مباشرة مشفّرة بين هاتفين عبر WebRTC، بدون تسجيل وبدون حفظ لمكالماتك.</footer>
+</main>
+<script>
+(function(){
+"use strict";
+var APP="https://boutarfakhieraddine-del.github.io/talkoi-/";
+var TOTAL=5,left=TOTAL,paused=false,timer=null;
+var $=function(id){return document.getElementById(id);};
+$("wrongPath").textContent=location.pathname+location.search+location.hash;
+$("rightPath").textContent=APP;
+$("openBtn").href=APP;
+function toast(msg){var t=document.createElement("div");t.className="toast";t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.style.opacity="0";t.style.transition="opacity .4s";setTimeout(function(){t.remove();},420);},2600);}
+function paint(){$("cnt").textContent=paused?"موقوف":String(left);$("barFill").style.width=(left/TOTAL*100)+"%";}
+function tick(){if(paused)return;left--;paint();if(left<=0){clearInterval(timer);location.replace(APP);}}
+timer=setInterval(tick,1000);paint();
+$("pauseBtn").onclick=function(){paused=!paused;this.textContent=paused?"▶ استئناف التحويل التلقائي":"⏸ إيقاف التحويل التلقائي";paint();toast(paused?"أُوقف التحويل التلقائي — اقرأ براحتك.":"استؤنف التحويل التلقائي.");};
+$("copyBtn").onclick=function(){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(APP).then(function(){toast("نُسخ الرابط الصحيح — أرسله لمن أرسل لك الرابط الخاطئ.");},function(){toast(APP);});}
+  else{var ta=document.createElement("textarea");ta.value=APP;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("نُسخ الرابط الصحيح.");}catch(e){toast(APP);}ta.remove();}
+};
+})();
+</script>
+</body>
+</html>
